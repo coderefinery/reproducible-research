@@ -56,6 +56,35 @@ Available at: https://digitalcommons.du.edu/collaborativelibrarianship/vol9/iss2
 
 This also means that you can think about it from the beginning of your research life cycle!
 
+```{admonition} FAIR principles for research data and software (FAIR4RS)
+Reproducibility is closely connected to the **FAIR principles** — making
+research outputs **Findable**, **Accessible**, **Interoperable**, and
+**Reusable** — originally defined for research data
+([Wilkinson et al., 2016](https://doi.org/10.1038/sdata.2016.18)) and
+adapted specifically for research software by the FAIR4RS Working Group
+([Chue Hong et al., 2022](https://doi.org/10.15497/RDA00068);
+[Barker et al., 2022](https://doi.org/10.1038/s41597-022-01710-x)):
+
+- **Findable**: assign persistent identifiers (such as DOIs via Zenodo
+  releases), clear version tags, and descriptive metadata (`README`,
+  `CITATION.cff`) so others can locate your code and data.
+- **Accessible**: store code, data, and releases in repositories using
+  standard protocols with clear access conditions.
+- **Interoperable**: use standard file formats, explicit dependency
+  specifications, documented workflows, and containers so components can
+  work together across systems.
+- **Reusable**: include a clear license, clean project structure, modular
+  code or packages, tests, and documentation so others (and your future
+  self) can understand, run, and build upon your work.
+
+Note that **FAIR does not necessarily mean open**: sensitive or restricted
+data can still be FAIR when metadata and access procedures are clearly
+documented, while publicly posted code without documentation, dependency
+information, or a license is not FAIR. For more on licensing, citation, and
+sharing research software, see the CodeRefinery
+[Social coding](https://coderefinery.github.io/social-coding/) lesson.
+```
+
 ---
 
 ````{discussion} Discuss in collaborative document or with your team members
