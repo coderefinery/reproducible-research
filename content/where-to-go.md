@@ -44,8 +44,11 @@ However, you will not always need all of them. As with so many things, it again 
 ## Further reading
 
 - [The Turing Way handbook to reproducible, ethical and collaborative data science](https://doi.org/10.5281/zenodo.3233853)
+- [The FAIR Guiding Principles for scientific data management and stewardship (Wilkinson et al., 2016)](https://doi.org/10.1038/sdata.2016.18)
+- [Introducing the FAIR Principles for research software (Barker et al., 2022)](https://doi.org/10.1038/s41597-022-01710-x)
 - [Reproducible research policies and software/data management in scientific computing journals: a survey, discussion, and perspectives](https://doi.org/10.3389/fcomp.2024.1491823)
 - [Applying the FAIR Principles to computational workflows](https://doi.org/10.1038/s41597-025-04451-9)
+- [Package your software well (Aalto Scientific Computing)](https://scicomp.aalto.fi/scicomp/packaging-software/)
 - [Recommendations for the packaging and containerizing of bioinformatics software](https://doi.org/10.12688/f1000research.15140.2) (most of the recommendations and concepts should be transferable to other fields)
 - ...
 

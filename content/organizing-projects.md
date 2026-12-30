@@ -2,6 +2,7 @@
 
 ```{objectives}
 - Understand how to organize research projects
+- Know how to turn reusable code into a simple local package or library
 - Get an overview of tools for collaborative and version controlled manuscripts
 ```
 
@@ -63,6 +64,125 @@ project_name/
 Check the [Git-intro lesson](https://coderefinery.github.io/git-intro/) for a reminder.
 
 
+(local-package)=
+## Turning reusable code into a local package or library
+
+Once you find yourself copying helper functions across notebooks, scripts, or
+projects — or relying on fragile relative path hacks (such as editing
+`sys.path` in Python or calling `source("../shared/utils.R")` in R) — it is
+often worth turning that reusable code into a small **local package** (or
+library).
+
+A minimal local package does not need to be published to PyPI or CRAN to be
+useful: you can install it directly from a directory inside your project (or
+from a separate Git repository) into your active environment.
+
+`````{tabs}
+  ````{group-tab} Python
+  A minimal modern Python package uses a `pyproject.toml` file alongside a
+  `src/` layout:
+
+  ```text
+  myhelpers/
+  ├── pyproject.toml
+  └── src/
+      └── myhelpers/
+          ├── __init__.py
+          └── clean.py
+  ```
+
+  With a minimal `pyproject.toml`:
+
+  ```toml
+  [build-system]
+  requires = ["setuptools>=61"]
+  build-backend = "setuptools.build_meta"
+
+  [project]
+  name = "myhelpers"
+  version = "0.1.0"
+  description = "Shared data-cleaning helpers for our group"
+  requires-python = ">=3.9"
+  dependencies = [
+      "numpy>=1.24",
+  ]
+  ```
+
+  Install it in **editable mode** inside your active virtual or conda
+  environment:
+
+  ```console
+  $ pip install -e ./myhelpers
+  ```
+
+  Any script or notebook in that environment can now run
+  `from myhelpers.clean import normalize`, and edits under
+  `myhelpers/src/myhelpers/` take effect immediately without reinstalling.
+
+  See the Python Packaging User Guide on
+  [Writing your `pyproject.toml`](https://packaging.python.org/en/latest/guides/writing-pyproject-toml/)
+  and
+  [Packaging Python Projects](https://packaging.python.org/en/latest/tutorials/packaging-projects/).
+  ````
+
+  ````{group-tab} R
+  A minimal local R package consists of a `DESCRIPTION` file, a `NAMESPACE`
+  file, and an `R/` directory containing your function definitions:
+
+  ```text
+  myhelpers/
+  ├── DESCRIPTION
+  ├── NAMESPACE
+  └── R/
+      └── clean.R
+  ```
+
+  With a minimal `DESCRIPTION` file:
+
+  ```text
+  Package: myhelpers
+  Title: Shared Data-Cleaning Helpers
+  Version: 0.1.0
+  Description: Reusable helper functions for analysis scripts.
+  Imports:
+      dplyr (>= 1.1.0)
+  ```
+
+  During development you can load it directly without copying scripts, or
+  install it locally into your R library:
+
+  ```r
+  devtools::load_all("myhelpers")
+  # or install into your active R library:
+  devtools::install("myhelpers")
+  ```
+
+  See [R Packages (2e)](https://r-pkgs.org/) for a complete walkthrough.
+  ````
+`````
+
+### Good practices when packaging research software
+
+Drawing on the Aalto Scientific Computing guide
+[Package your software well](https://scicomp.aalto.fi/scicomp/packaging-software/):
+
+- **Distinguish libraries from applications/analyses**: an analysis workflow or
+  application can pin exact dependency versions to freeze a reproducible
+  environment, whereas a reusable library should avoid strict version pinning
+  and stay flexible so it can coexist with other packages.
+- **Use standard packaging tools and minimize dependencies**: declare your
+  package and its direct dependencies with standard metadata (`pyproject.toml`,
+  `DESCRIPTION`) and avoid adding unnecessary dependencies.
+- **Include automated tests**: even a small set of unit tests helps catch
+  breakages across dependency versions and operating systems.
+- **A container does not replace good packaging**: well-packaged software is
+  much easier to install both natively and inside a container later.
+
+For more on breaking scripts into reusable modules, see the CodeRefinery
+[Modular code development](https://coderefinery.github.io/modular-type-along/)
+lesson.
+
+
 ## Some tools and templates
 
 - [R devtools](https://devtools.r-lib.org/)
@@ -121,5 +241,6 @@ You may also want to consider writing an executable manuscript using tools like 
 
 ```{keypoints}
 - An organized project directory structure helps with reproducibility.
+- Packaging reusable helper code as a small local library avoids fragile copy-pasting and path workarounds.
 - Also think about version control for writing your academic manuscripts.
 ```

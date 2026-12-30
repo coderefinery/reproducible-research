@@ -373,6 +373,19 @@ information?
   `````
 ``````
 
+```{admonition} Pinning dependencies: analyses and applications vs. libraries
+The exact version pinning shown above is designed for **reproducible analyses
+and standalone applications**, where you want to recreate one specific
+environment. If you are building a **reusable package or library** that
+others (or multiple projects of your own) will install alongside other tools,
+avoid pinning exact dependency versions in your package metadata
+(`pyproject.toml`, `DESCRIPTION`); instead, keep dependencies minimal and
+specify flexible bounds (such as `numpy>=1.24`). See
+{ref}`local-package`
+and the Aalto Scientific Computing guide
+[Package your software well](https://scicomp.aalto.fi/scicomp/packaging-software/).
+```
+
 ```{keypoints}
 - Recording dependencies with versions can make it easier for the next person to execute your code.
 - There are many tools to record dependencies and separate environments.
